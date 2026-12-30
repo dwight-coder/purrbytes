@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Dependencies
+node_modules/
+
+# Hardhat build artifacts & cache
+artifacts/
+cache/
+
+# Netlify local state
+.netlify/
+
+# Dev/preview assets (excluded from the live site)
+frontend/pick.html
+frontend/preview/
+frontend/cans/
+
+# OS
+.DS_Store

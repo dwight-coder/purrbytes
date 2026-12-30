@@ -1,0 +1,8 @@
+{
+  "name": "PurrBytes",
+  "description": "PurrBytes is a collection of 10,000 generative pixel cats sealed in cans of premium wet cat food. Crack open a can to reveal your cat — then stake it to earn NIP treats. Feed the byte.",
+  "image": "ipfs://bafkreignooakra2ik5soq6yqfie56y3r2xsrjejixtpxpwhtoqgx4o46j4",
+  "external_link": "https://purrbytes.xyz",
+  "seller_fee_basis_points": 500,
+  "fee_recipient": "0xC6D1c9603757006A57F211E0C6c6Ab8c57D35835"
+}

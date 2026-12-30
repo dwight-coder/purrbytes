@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PurrBytes — Premium Wet Cat Food for Your Wallet</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Love+Ya+Like+A+Sister&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0e16;
+    --bg-2: #0e1420;
+    --panel: #121a28;
+    --panel-2: #182233;
+    --line: #27374d;
+    --line-soft: #1d2a3c;
+    --ink: #f6f2e9;
+    --muted: #93a2b8;
+    --gold: #ffba00;
+    --gold-deep: #e0a200;
+    --sky: #6ec9f6;
+    --sky-deep: #2e8cc4;
+    --blue-gray: #638596;
+    --purple: #9b4dff;
+    --green: #3ddc84;
+    --red: #ff5c7a;
+    --tin: #c9d2db;
+    --tin-dark: #7d8a99;
+    --font-display: 'Jersey 10', 'Arial Black', sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-label: 'Love Ya Like A Sister', 'Comic Sans MS', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(110,201,246,0.10), transparent 60%),
+      radial-gradient(1000px 700px at -10% 10%, rgba(255,186,0,0.06), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--sky); text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+  /* ===== marquee ===== */
+  .marquee {
+    overflow: hidden; background: var(--gold); color: #1a1200;
+    border-bottom: 3px solid #000;
+    padding: 7px 0; white-space: nowrap;
+  }
+  .marquee .track { display: inline-block; animation: scroll 28s linear infinite; font-family: var(--font-label); font-size: 14px; letter-spacing: 1px; }
+  .marquee span { margin: 0 14px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== header ===== */
+  header { position: sticky; top: 0; z-index: 60; background: rgba(10,14,22,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--font-display); font-size: 26px; line-height: 1; letter-spacing: 0.5px; }
+  .logo .p { color: var(--gold); }
+  .logo .can { display: inline-block; color: var(--muted); font-family: var(--font-label); font-size: 11px; vertical-align: super; margin-left: 6px; letter-spacing: 0; }
+  .nav { display: flex; gap: 20px; align-items: center; }
+  .nav a { color: var(--muted); font-weight: 700; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; }
+  .nav a:hover { color: var(--ink); }
+
+  button { font-family: var(--font-body); border: 0; cursor: pointer; font-weight: 800; }
+  .btn {
+    background: var(--gold); color: #1a1200; padding: 12px 22px; border-radius: 10px;
+    letter-spacing: 0.03em; font-size: 1.125rem; font-weight: 800;
+    box-shadow: 0 4px 0 var(--gold-deep), 0 8px 20px rgba(255,186,0,0.22);
+    transition: transform .06s, box-shadow .06s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-deep), 0 4px 10px rgba(255,186,0,0.2); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--sky); color: var(--sky); }
+  .btn.sky { background: var(--sky); color: #04121c; box-shadow: 0 4px 0 var(--sky-deep), 0 8px 20px rgba(110,201,246,0.22); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .addr { color: var(--muted); font-size: 13px; font-family: ui-monospace, monospace; }
+  .sound-btn { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; width: 38px; height: 38px; font-size: 15px; cursor: pointer; line-height: 1; }
+  .sound-btn:hover { border-color: var(--gold); }
+
+  /* ===== hero ===== */
+  .hero { padding: 54px 0 26px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-label); font-size: 16px; color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(40px, 7vw, 84px); line-height: 0.95;
+    letter-spacing: 0.5px; margin: 14px 0 10px;
+  }
+  .hero h1 .gold { color: var(--gold); }
+  .hero h1 .sky { color: var(--sky); }
+  .hero .sub { color: var(--muted); font-size: 18px; max-width: 520px; margin-bottom: 24px; }
+  .hero .sub b { color: var(--ink); }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .price-tag { font-family: var(--font-label); font-size: 1.125rem; color: var(--gold); background: var(--panel); border: 2px dashed var(--gold); border-radius: 8px; padding: 10px 14px; }
+
+  .can-stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 380px; perspective: 900px; }
+  .can-wrap { position: relative; transform-style: preserve-3d; transition: transform .18s ease-out; }
+  .can-wrap img { display: block; width: min(340px, 78vw); border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,0.55); }
+  .can-glow { position: absolute; inset: -40px -60px; background: radial-gradient(closest-side, rgba(255,186,0,0.28), transparent 70%); z-index: -1; filter: blur(10px); }
+  .burst {
+    position: absolute; top: -34px; right: -34px; width: 150px; height: 150px;
+    --burst-shape: polygon(50.00% 0.00%, 59.84% 13.29%, 75.00% 6.70%, 76.87% 23.13%, 93.30% 25.00%, 86.71% 40.16%, 100.00% 50.00%, 86.71% 59.84%, 93.30% 75.00%, 76.87% 76.87%, 75.00% 93.30%, 59.84% 86.71%, 50.00% 100.00%, 40.16% 86.71%, 25.00% 93.30%, 23.13% 76.87%, 6.70% 75.00%, 13.29% 59.84%, 0.00% 50.00%, 13.29% 40.16%, 6.70% 25.00%, 23.13% 23.13%, 25.00% 6.70%, 40.16% 13.29%);
+    filter: drop-shadow(0 8px 16px rgba(255,92,122,0.5));
+    animation: spin 14s linear infinite;
+  }
+  .burst::before {
+    content: '';
+    position: absolute; inset: -5px;
+    background: #fff;
+    clip-path: var(--burst-shape);
+  }
+  .burst-inner {
+    position: absolute; inset: 0;
+    background: var(--red); color: #fff;
+    clip-path: var(--burst-shape);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--font-display); font-size: 22px; line-height: 1; letter-spacing: 0.5px;
+  }
+  .burst-inner small { font-family: var(--font-label); font-size: 14px; margin-top: 4px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .shelf { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); width: 70%; height: 10px; background: linear-gradient(90deg, transparent, var(--tin-dark), transparent); border-radius: 50%; filter: blur(4px); }
+
+  /* ===== section headers ===== */
+  .section { padding: 46px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+  .section-head h2 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 42px); letter-spacing: 0.5px; }
+  .section-head h2 .gold { color: var(--gold); }
+  .section-head .stamp { font-family: var(--font-label); font-size: 14px; color: var(--muted); }
+  .rule { height: 3px; background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 24px); margin: 8px 0 26px; opacity: 0.5; }
+
+  /* ===== mint panel (coupon / can label) ===== */
+  .mint-layout { display: grid; grid-template-columns: 1fr 380px; gap: 26px; align-items: start; }
+  .coupon {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    position: relative;
+  }
+  .coupon .perf { height: 18px; background: repeating-linear-gradient(90deg, var(--panel) 0 12px, var(--bg) 12px 24px); border-bottom: 1px dashed var(--line); }
+  .coupon .body { padding: 24px 26px; }
+  .coupon h3 { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .coupon .can-line { display: flex; gap: 16px; align-items: stretch; margin: 16px 0; }
+  .coupon .can-line img { width: auto; max-width: 150px; object-fit: cover; border-radius: 10px; border: 2px solid var(--line); }
+  .coupon .specs { flex: 1; }
+  .coupon .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .coupon .row:last-child { border-bottom: 0; }
+  .coupon .row .k { color: var(--muted); }
+  .coupon .row .v { font-weight: 800; }
+  .coupon .row .v.gold { color: var(--gold); }
+  .coupon .row .v.green { color: var(--green); }
+
+  .amt-row { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; }
+  .amt-row .lbl { font-family: var(--font-label); font-size: 14px; color: var(--muted); }
+  .stepper { display: flex; align-items: center; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .stepper button { width: 44px; height: 46px; font-size: 22px; background: var(--panel-2); color: var(--ink); }
+  .stepper button:hover { background: var(--line); }
+  .stepper .amt { width: 52px; text-align: center; font-weight: 900; font-size: 22px; }
+  .mint-btn { flex: 1; height: 52px; border-radius: 12px; }
+  .cost-note { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
+  .msg.err { color: var(--red); }
+  .msg.ok { color: var(--green); }
+
+  /* nutrition facts */
+  .nutrition {
+    background: #f6f2e9; color: #14100a; border: 3px solid #14100a; border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .nutrition .nf-title { font-weight: 900; font-size: 26px; letter-spacing: -0.5px; border-bottom: 8px solid #14100a; padding-bottom: 2px; margin-bottom: 6px; }
+  .nutrition .nf-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px; border-bottom: 1px solid #ccc; }
+  .nutrition .nf-row.big { font-size: 15px; font-weight: 800; }
+  .nutrition .nf-row.thick { border-bottom: 5px solid #14100a; }
+  .nutrition .nf-row.plain { border-bottom: 1px solid #999; }
+  .nutrition .nf-row .sub { font-weight: 400; color: #444; font-size: 12px; }
+  .nutrition .ing { font-size: 12px; color: #333; padding: 6px 0 2px; line-height: 1.4; }
+  .barcode { margin-top: 12px; height: 34px; background: repeating-linear-gradient(90deg, #14100a 0 2px, transparent 2px 5px, #14100a 5px 6px, transparent 6px 9px); border-radius: 2px; }
+
+  /* ===== grid ===== */
+  .pantry-note { color: var(--muted); font-size: 14px; margin: 6px 0 18px; }
+  .pantry-note b { color: var(--gold); }
+  .punk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+  .punk-grid .cell { border-radius: 8px; overflow: hidden; background: var(--panel-2); border: 1px solid var(--line-soft); transition: transform .14s, box-shadow .14s; cursor: pointer; }
+  .punk-grid .cell:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 12px 28px rgba(255,186,0,0.22); border-color: var(--gold); z-index: 2; position: relative; }
+  .punk-grid img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+
+  /* ===== staking ===== */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .stat .v { font-family: var(--font-display); font-size: 26px; margin-top: 5px; letter-spacing: 0.5px; }
+  .stat .v.acid { color: var(--gold); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 16px; }
+  .card h3 { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .my-nfts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; margin-top: 14px; }
+  .nft { border: 2px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; background: var(--panel-2); user-select: none; transition: border-color .12s, transform .12s; }
+  .nft:hover { transform: translateY(-3px); }
+  .nft img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 7px; }
+  .nft .id { font-weight: 800; font-size: 13px; margin-top: 5px; }
+  .nft.sel { border-color: var(--sky); background: rgba(110,201,246,0.12); }
+  .nft.staked { border-color: rgba(255,186,0,0.5); }
+  .nft.staked .st { color: var(--gold); font-size: 13px; font-family: var(--font-label); }
+
+  /* ===== footer ===== */
+  footer { border-top: 1px solid var(--line-soft); padding: 40px 0 60px; color: var(--muted); font-size: 13px; }
+  footer .f-title { font-family: var(--font-display); font-size: 22px; color: var(--ink); letter-spacing: 0.5px; margin-bottom: 10px; }
+  footer .f-title .gold { color: var(--gold); }
+  footer .sec { margin-top: 18px; }
+  footer code { background: var(--panel-2); padding: 2px 7px; border-radius: 6px; font-size: 12px; word-break: break-all; color: var(--sky); }
+  .fine { color: var(--muted); font-size: 12px; margin-top: 20px; line-height: 1.5; }
+
+  /* ===== cat mascot (fixed bottom-right, foreground) ===== */
+  .cat-mascot { position: fixed; bottom: 0; right: 0; z-index: 9999; pointer-events: none; line-height: 0; }
+  .cat-mascot img { width: 236px; height: auto; display: block; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .mint-layout { grid-template-columns: 1fr; }
+    .can-stage { min-height: 300px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .header-inner { gap: 10px; padding: 12px 0; }
+    .logo { font-size: 21px; }
+    .nav { gap: 14px; flex-wrap: wrap; }
+    .nav a { font-size: 12px; }
+    .btn { padding: 11px 16px; font-size: 1rem; }
+    .sound-btn { width: 34px; height: 34px; font-size: 14px; }
+    .hero { padding: 34px 0 16px; gap: 26px; }
+    .hero h1 { font-size: 38px; }
+    .hero .sub { font-size: 16px; margin-bottom: 18px; }
+    .can-line { flex-direction: column; }
+    .can-line img { max-width: 140px; }
+    .amt-row { flex-wrap: wrap; gap: 10px; }
+    .mint-btn { flex: 1 1 100%; }
+    .stats-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .cat-mascot img { width: 96px; }
+    .cat-mascot { opacity: 0.92; }
+    footer { padding: 34px 0 130px; }
+  }
+  @media (max-width: 560px) {
+    .punk-grid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee .track, .burst { animation: none; }
+    .punk-grid .cell, .nft { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee"><div class="track">
+  <span>★ PURRBYTES</span><span>PREMIUM WET CAT FOOD</span><span>FEED THE BYTE STUFF</span><span>10,000 UNIQUE CATS</span><span>CHICKEN RECIPE</span><span>COMPLETE NUTRITION</span>
+  <span>★ PURRBYTES</span><span>PREMIUM WET CAT FOOD</span><span>FEED THE BYTE STUFF</span><span>10,000 UNIQUE CATS</span><span>CHICKEN RECIPE</span><span>COMPLETE NUTRITION</span>
+</div></div>
+
+<header>
+  <div class="wrap header-inner">
+    <div class="logo"><span class="p">PURR</span>BYTES <span class="can">™ EST. ONCHAIN</span></div>
+    <nav class="nav">
+      <a href="#mint">Mint</a>
+      <a href="#pantry">Pantry</a>
+      <a href="#stake">Feed</a>
+      <a href="./licenseterms/">License</a>
+      <button id="sound-toggle" class="sound-btn" aria-label="Sound on/off">🔊</button>
+      <button id="connect" class="btn">Connect Wallet</button>
+      <span id="addr" class="addr"></span>
+      <button id="disconnect" class="btn ghost" style="display:none">Disconnect</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="mint">
+    <div>
+      <span class="kicker">★ Premium Wet Cat Food for Your Wallet</span>
+      <h1>OPEN A CAN.<br>GET A <span class="gold">CAT</span>.<br><span class="sky">FEED THE BYTE.</span></h1>
+      <p class="sub">10,000 generative pixel cats, sealed in cans. Buy a sealed can now — when the pantry mints out, every can <b>cracks open to reveal your cat</b>.</p>
+      <div class="hero-cta">
+        <a href="#mint-panel" class="btn">OPEN A CAN</a>
+        <span class="price-tag">0.00064 ETH / CAN</span>
+      </div>
+    </div>
+    <div class="can-stage">
+      <div class="can-glow"></div>
+      <div class="can-wrap" id="hero-can">
+        <img src="./hero-can.png" alt="PurrBytes can" />
+        <div class="burst"><span class="burst-inner">NEW!<small>10K ONLY</small></span></div>
+      </div>
+      <div class="shelf"></div>
+    </div>
+  </section>
+
+  <!-- MINT -->
+  <section class="section" id="mint-panel">
+    <div class="section-head">
+      <h2>THE <span class="gold">CAN OPENER</span></h2>
+      <span class="stamp">PULL TAB TO RELEASE</span>
+    </div>
+    <div class="rule"></div>
+    <div class="mint-layout">
+      <div class="coupon">
+        <div class="perf"></div>
+        <div class="body">
+          <h3>SEALED CAN — MYSTERY CAT INSIDE</h3>
+          <div class="can-line">
+            <img src="./hero-can-2.png" alt="can" />
+            <div class="specs">
+              <div class="row"><span class="k">Price per can</span><span class="v gold" id="price">0.00064 ETH</span></div>
+              <div class="row"><span class="k">Minted</span><span class="v"><span id="minted">—</span> / 10,000</span></div>
+              <div class="row"><span class="k">Max per wallet</span><span class="v">3 cans</span></div>
+              <div class="row"><span class="k">Your cans</span><span class="v" id="owned">—</span></div>
+              <div class="row"><span class="k">UPO holder free can</span><span class="v green" id="free-status">—</span></div>
+            </div>
+          </div>
+          <div class="amt-row">
+            <span class="lbl">Cans</span>
+            <div class="stepper">
+              <button id="amt-minus">−</button>
+              <div class="amt" id="amt">1</div>
+              <button id="amt-plus">+</button>
+            </div>
+            <button id="mint-btn" class="btn mint-btn">OPEN CAN</button>
+          </div>
+          <p class="cost-note" id="cost-note"></p>
+          <div class="msg" id="msg"></div>
+        </div>
+      </div>
+
+      <div class="nutrition">
+        <div class="nf-title">Nutrition Facts</div>
+        <div class="nf-row"><span>Serving Size</span><span>1 can (1 PurrBytes)</span></div>
+        <div class="nf-row"><span>Servings Per Pantry</span><span>10,000</span></div>
+        <div class="nf-row thick"><span>&nbsp;</span><span></span></div>
+        <div class="nf-row big"><span>Amount Per Can</span><span></span></div>
+        <div class="nf-row"><span class="sub">Price</span><span><b>0.00064 ETH</b></span></div>
+        <div class="nf-row"><span class="sub">Cans per wallet</span><span><b>3 max</b></span></div>
+        <div class="nf-row thick"><span>&nbsp;</span><span></span></div>
+        <div class="nf-row big"><span>Reward (staked)</span><span></span></div>
+        <div class="nf-row"><span class="sub">NIP treats / day</span><span><b>10 NIP</b></span></div>
+        <div class="nf-row plain"><span class="sub">UPO holders</span><span><b>1 free can</b></span></div>
+        <div class="ing"><b>INGREDIENTS:</b> 100% pixel, 0% filler, 1 sassy cat, a pinch of attitude, generous helpings of scarcity, and absolutely no gas (except the Ethereum kind).</div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="section" id="pantry">
+    <div class="section-head">
+      <h2>THE <span class="gold">PANTRY</span></h2>
+      <span class="stamp">10,000 SEALED CANS</span>
+    </div>
+    <div class="rule"></div>
+    <p class="pantry-note">Every can is sealed for now. When the pantry mints out, they all <b>crack open at once</b> and reveal the cat inside. Until then — mystery meat.</p>
+    <div class="punk-grid" id="punk-grid"></div>
+    <div style="text-align:center; margin-top:22px">
+      <button id="show-more" class="btn ghost">Show more</button>
+    </div>
+  </section>
+
+  <!-- STAKING -->
+  <section class="section" id="stake">
+    <div class="section-head">
+      <h2>FEEDING <span class="gold">TIME</span></h2>
+      <span class="stamp">STAKE &amp; EARN NIP TREATS</span>
+    </div>
+    <div class="rule"></div>
+    <div class="stats-grid">
+      <div class="stat"><div class="k">Reward Rate</div><div class="v acid">10 NIP</div></div>
+      <div class="stat"><div class="k">Per Cat / Day</div><div class="v">staked</div></div>
+      <div class="stat"><div class="k">Total Staked</div><div class="v" id="total-staked">—</div></div>
+      <div class="stat"><div class="k">Your NIP</div><div class="v" id="nip-bal">—</div></div>
+      <div class="stat"><div class="k">Pending Treats</div><div class="v acid" id="pending">—</div></div>
+    </div>
+    <div class="card">
+      <h3>Your Cats</h3>
+      <div id="stake-connect">
+        <p class="note">Connect your wallet to stake your cats and earn NIP treats.</p>
+        <button id="stake-connect-btn" class="btn" style="margin-top:10px">Connect Wallet</button>
+      </div>
+      <div id="stake-empty" style="display:none">
+        <p class="note">You don't have any cats yet. Mint a sealed can to start earning NIP treats.</p>
+        <a href="#mint" class="btn" style="margin-top:10px; display:inline-block">Mint a Cat</a>
+      </div>
+      <div id="stake-active" style="display:none">
+        <p class="note" id="nft-count"></p>
+        <div class="row" style="margin-top:10px">
+          <button id="stake-all" class="btn">Stake all</button>
+          <button id="unstake-all" class="btn ghost">Unstake all</button>
+        </div>
+        <div class="my-nfts" id="my-nfts"></div>
+        <div class="row" style="margin-top:16px">
+          <button id="stake-sel" class="btn">Stake selected</button>
+          <button id="unstake-sel" class="btn ghost">Unstake selected</button>
+          <button id="claim" class="btn sky">Claim NIP</button>
+        </div>
+        <div class="msg" id="stake-msg"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">PURR<span class="gold">BYTES</span> <span style="font-family:var(--font-label); font-size:14px; color:var(--muted);">— FEED THE BYTE STUFF</span></div>
+    <p>10,000 generative pixel cats on Robinhood Chain. A product of the internet. No cats were harmed in the making of this collection.</p>
+    <p style="margin-top:6px"><a href="./licenseterms/" style="color:var(--sky); font-weight:700">License Terms</a></p>
+    <div class="sec">
+      <p><b style="color:var(--ink)">Security:</b> We will never DM you, never ask for your seed phrase, never link you to another site. Only approve the staking contract below.</p>
+      <p style="margin-top:10px">Contracts:<br>
+        PurrBytes: <code>0x9002dD8fA5262585FaaF2586318D1e3c738575b4</code><br>
+        NIP: <code>0xb2EdC483fcA32d5cC76aB56B3bc42aF615652271</code><br>
+        Staking: <code>0x4696e7Adc9a1b8C0143f38df52396729c245728f</code>
+      </p>
+    </div>
+    <p class="fine">PurrBytes™ is digital cat food. Do not attempt to eat your NFT. It will not go well, and the gas fees are brutal.</p>
+  </div>
+</footer>
+
+<div class="cat-mascot">
+  <picture>
+    <source srcset="assets/cat-still.png" media="(prefers-reduced-motion: reduce)">
+    <img src="assets/cat-blink.webp" width="472" height="423" alt="Black cat in a green felt hat, blinking">
+  </picture>
+</div>
+
+<script type="module" src="./app.js"></script>
+<script>
+  // hero can tilt on mouse move
+  const can = document.getElementById('hero-can');
+  if (can && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stage = can.parentElement;
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      can.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => { can.style.transform = 'rotateY(0) rotateX(0)'; });
+  }
+  // can "pop" when minting
+  const mintBtn = document.getElementById('mint-btn');
+  if (mintBtn) {
+    mintBtn.addEventListener('click', () => {
+      if (can) { can.style.transform = 'scale(1.12) rotateZ(-3deg)'; setTimeout(() => { can.style.transform = ''; }, 500); }
+    });
+  }
+
+  // random cat sounds (meow / hiss) — unlocked on first interaction, with mute toggle
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const files = [
+      'sounds/meow_sweet.mp3', 'sounds/meow_begging.mp3', 'sounds/meow_little.mp3',
+      'sounds/meow_hungry.mp3', 'sounds/meow_angry.mp3',
+      'sounds/hiss_angry.mp3', 'sounds/hiss_scary.mp3',
+    ];
+    const pool = files.map((f) => { const a = new Audio(f); a.preload = 'auto'; a.volume = 0.6; return a; });
+    let unlocked = false;
+    let muted = localStorage.getItem('purrbytes-muted') === '1';
+    const btn = document.getElementById('sound-toggle');
+    const paint = () => { if (btn) btn.textContent = muted ? '🔇' : '🔊'; };
+    paint();
+    if (btn) btn.addEventListener('click', () => { muted = !muted; localStorage.setItem('purrbytes-muted', muted ? '1' : '0'); paint(); });
+
+    function playRandom() {
+      if (!unlocked || muted) return;
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
+    }
+    function loop() {
+      setTimeout(() => { playRandom(); loop(); }, 15000 + Math.random() * 25000);
+    }
+    function unlock() {
+      if (unlocked) return;
+      unlocked = true;
+      setTimeout(playRandom, 500);
+      loop();
+    }
+    ['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { once: true, passive: true }));
+  })();
+</script>
+</body>
+</html>

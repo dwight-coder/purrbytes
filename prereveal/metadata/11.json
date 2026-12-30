@@ -1,0 +1,11 @@
+{
+  "name": "PurrBytes",
+  "description": "PurrBytes \u2014 10,000 generative pixel cats. Premium Wet Cat Food, Chicken Recipe. Reveal coming soon.",
+  "image": "ipfs://bafybeibpey4bs6hdtgn3km62nd5xkjxfplca6na25buk2gqssrj3bnkl7e/11.png",
+  "attributes": [
+    {
+      "trait_type": "Status",
+      "value": "Unrevealed"
+    }
+  ]
+}
