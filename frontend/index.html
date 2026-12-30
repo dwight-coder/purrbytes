@@ -211,6 +211,24 @@
   .nft.staked { border-color: rgba(255,186,0,0.5); }
   .nft.staked .st { color: var(--gold); font-size: 13px; font-family: var(--font-label); }
 
+  /* ===== tokenomics ===== */
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .tok-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; position: relative; overflow: hidden; }
+  .tok-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .tok-num { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); line-height: 0.95; color: var(--gold); letter-spacing: 0.5px; }
+  .tok-num .small { font-size: 0.5em; color: var(--muted); }
+  .tok-lbl { font-family: var(--font-label); font-size: 16px; color: var(--ink); margin-top: 10px; letter-spacing: 0.3px; }
+  .tok-sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tok-dist { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 18px; }
+  .tok-dist h3 { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .tok-dist .tag { font-family: var(--font-label); color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .tok-bar { height: 24px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .tok-bar-fill { height: 100%; width: 100%; background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--gold-deep) 18px 26px); }
+  .tok-dist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; margin-top: 12px; }
+  .tok-dist-row .k { color: var(--muted); }
+  .tok-dist-row .v { font-weight: 800; color: var(--gold); }
+  .tok-dist-row .v.gray { color: var(--muted); }
+
   /* ===== footer ===== */
   footer { border-top: 1px solid var(--line-soft); padding: 40px 0 60px; color: var(--muted); font-size: 13px; }
   footer .f-title { font-family: var(--font-display); font-size: 22px; color: var(--ink); letter-spacing: 0.5px; margin-bottom: 10px; }
@@ -271,6 +289,7 @@
       <a href="#mint">Mint</a>
       <a href="#pantry">Pantry</a>
       <a href="#stake">Feed</a>
+      <a href="#tokenomics">Tokenomics</a>
       <a href="./licenseterms/">License</a>
       <button id="sound-toggle" class="sound-btn" aria-label="Sound on/off">🔊</button>
       <button id="connect" class="btn">Connect Wallet</button>
@@ -409,6 +428,45 @@
         </div>
         <div class="msg" id="stake-msg"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- TOKENOMICS -->
+  <section class="section" id="tokenomics">
+    <div class="section-head">
+      <h2>THE <span class="gold">$NIP</span> TOKENOMICS</h2>
+      <span class="stamp">THE TREAT THAT FEEDS ITSELF</span>
+    </div>
+    <div class="rule"></div>
+    <div class="tok-grid">
+      <div class="tok-card">
+        <div class="tok-num">50,000,000</div>
+        <div class="tok-lbl">Total supply · hard cap</div>
+        <div class="tok-sub">Minted once. No more, ever.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-num">10 <span class="small">NIP</span></div>
+        <div class="tok-lbl">Per cat, per day</div>
+        <div class="tok-sub">Accrues every second you hold.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-num">3,650 <span class="small">NIP</span></div>
+        <div class="tok-lbl">Per cat, per year</div>
+        <div class="tok-sub">0.0073% of supply, per cat, per year.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-num">100<span class="small">%</span></div>
+        <div class="tok-lbl">To stakers</div>
+        <div class="tok-sub">No team cut. No premine. No rug.</div>
+      </div>
+    </div>
+    <div class="tok-dist">
+      <h3>Where every NIP goes</h3>
+      <div class="tag">The full 50M supply is locked into the staking reward pool.</div>
+      <div class="tok-bar"><div class="tok-bar-fill"></div></div>
+      <div class="tok-dist-row"><span class="k">Staking rewards</span><span class="v">100%</span></div>
+      <div class="tok-dist-row"><span class="k">Team / investors / premine</span><span class="v gray">0%</span></div>
+      <div class="tok-dist-row" style="margin-top:14px; border-top:1px dashed var(--line); padding-top:12px"><span class="k">Runway at full pantry (10,000 cats staked)</span><span class="v">≈ 500 days</span></div>
     </div>
   </section>
 
