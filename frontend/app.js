@@ -285,6 +285,29 @@ async function claim() {
   } catch (e) { setMsg('stake-msg', 'Claim failed: ' + shortErr(e), true); }
 }
 
+// ---- add NIP token to wallet ----
+async function addNip() {
+  const addr = NIP_ADDR;
+  const el = $('nip-msg');
+  const showManual = () => {
+    el.style.color = '';
+    el.innerHTML = 'On Robinhood Chain, import this address:<br><code style="word-break:break-all;font-size:11px">' + addr + '</code><br><button id="copy-nip" class="btn ghost" style="margin-top:6px;padding:6px 10px;font-size:0.8rem">Copy address</button>';
+    const cb = $('copy-nip');
+    if (cb) cb.onclick = () => navigator.clipboard.writeText(addr).then(() => { cb.textContent = 'Copied!'; });
+  };
+  if (!window.ethereum) { showManual(); return; }
+  try {
+    await window.ethereum.request({
+      method: 'wallet_watchAsset',
+      params: { type: 'ERC20', options: { address: addr, symbol: 'NIP', decimals: 18 } },
+    });
+    el.style.color = 'var(--green)';
+    el.textContent = '✅ $NIP added to your wallet!';
+  } catch (e) {
+    showManual();
+  }
+}
+
 // ---- helpers ----
 function shortErr(e) {
   const m = e.reason || e.shortMessage || e.message || String(e);
@@ -306,6 +329,7 @@ $('amt-plus').addEventListener('click', () => { amount = Math.min(3, amount + 1)
 $('stake-sel').addEventListener('click', stakeSelected);
 $('unstake-sel').addEventListener('click', unstakeSelected);
 $('claim').addEventListener('click', claim);
+$('add-nip').addEventListener('click', addNip);
 $('stake-all').addEventListener('click', () => { selected = new Set(ownedIds); renderNFTs(new Set(stakedIds)); stakeSelected(); });
 $('unstake-all').addEventListener('click', () => { selected = new Set(stakedIds); renderNFTs(new Set(stakedIds)); unstakeSelected(); });
 $('show-more').addEventListener('click', showMore);
