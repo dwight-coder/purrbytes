@@ -2,8 +2,10 @@ const { ethers } = require('hardhat');
 
 const NFT = '0x9002dD8fA5262585FaaF2586318D1e3c738575b4';
 const WALLETS = [
-  '0x1b60cEEcf37116b3D2f4C6dbFD5241138e0A02e6',
-  '0x5a0541327e0a4fa4a0467c982ab8fa13589d935a',
+  '0xB1D7D9FaE4C63AfDe60966c0d6C3CEf9EA10c45c',
+  '0x6dadae8c9fa298833c7bc83663a83d25eebcf080',
+  '0x79c7fb73b7d673f15dc7ebd3bd0d574d851cdf00',
+  '0x5d8F20a68406dd25DD17e666e6FC5f4601ce0746',
 ];
 
 async function main() {
